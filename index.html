@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام المبيعات والمشتريات المتكامل</title>
+  <meta name="description" content="نظام متكامل لإدارة المبيعات والمشتريات وكشف الحساب وطباعة الوصولات" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-wrap">
+        <div class="logo-icon">🏪</div>
+        <div class="logo-text">
+          <span class="logo-title">نظام المحاسبة</span>
+          <span class="logo-sub">المتكامل</span>
+        </div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" title="إخفاء القائمة">&#9776;</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">الرئيسية</div>
+      <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+        <span class="nav-icon">📊</span><span class="nav-label">لوحة التحكم</span>
+      </a>
+
+      <div class="nav-section-title">المعاملات</div>
+      <a href="#" class="nav-item" data-page="sales" id="nav-sales">
+        <span class="nav-icon">💰</span><span class="nav-label">المبيعات</span>
+      </a>
+      <a href="#" class="nav-item" data-page="purchases" id="nav-purchases">
+        <span class="nav-icon">🛒</span><span class="nav-label">المشتريات</span>
+      </a>
+      <a href="#" class="nav-item" data-page="receipts" id="nav-receipts">
+        <span class="nav-icon">🧾</span><span class="nav-label">الوصولات</span>
+      </a>
+
+      <div class="nav-section-title">الحسابات</div>
+      <a href="#" class="nav-item" data-page="customers" id="nav-customers">
+        <span class="nav-icon">👥</span><span class="nav-label">الزبائن</span>
+      </a>
+      <a href="#" class="nav-item" data-page="suppliers" id="nav-suppliers">
+        <span class="nav-icon">🏭</span><span class="nav-label">شركات التجهيز</span>
+      </a>
+      <a href="#" class="nav-item" data-page="ledger" id="nav-ledger">
+        <span class="nav-icon">📒</span><span class="nav-label">دائن ومدين</span>
+      </a>
+      <a href="#" class="nav-item" data-page="statement" id="nav-statement">
+        <span class="nav-icon">📋</span><span class="nav-label">كشف الحساب</span>
+      </a>
+
+      <div class="nav-section-title">المخزون</div>
+      <a href="#" class="nav-item" data-page="products" id="nav-products">
+        <span class="nav-icon">📦</span><span class="nav-label">المواد والمنتجات</span>
+      </a>
+      <a href="#" class="nav-item" data-page="movement" id="nav-movement">
+        <span class="nav-icon">🔄</span><span class="nav-label">حركة المادة</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="date-display" id="currentDate"></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">&#9776;</button>
+        <h1 class="page-title" id="pageTitle">لوحة التحكم</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <input type="text" placeholder="بحث سريع..." class="topbar-search" id="globalSearch" />
+          <span class="search-icon">🔍</span>
+        </div>
+        <div class="topbar-time" id="currentTime"></div>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <div class="page-container">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="page active" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-sales">0</div>
+              <div class="stat-label">إجمالي المبيعات</div>
+            </div>
+            <div class="stat-trend up">▲ اليوم</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">🛒</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-purchases">0</div>
+              <div class="stat-label">إجمالي المشتريات</div>
+            </div>
+            <div class="stat-trend down">▼ اليوم</div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-customers">0</div>
+              <div class="stat-label">الزبائن</div>
+            </div>
+            <div class="stat-trend up">▲ إجمالي</div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-icon">📦</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-products">0</div>
+              <div class="stat-label">المنتجات</div>
+            </div>
+            <div class="stat-trend up">▲ إجمالي</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-icon">💳</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-receivable">0</div>
+              <div class="stat-label">مديونية الزبائن</div>
+            </div>
+            <div class="stat-trend up">▲ مستحق</div>
+          </div>
+          <div class="stat-card teal">
+            <div class="stat-icon">🏭</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-payable">0</div>
+              <div class="stat-label">مديونية الموردين</div>
+            </div>
+            <div class="stat-trend down">▼ مستحق</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📈 آخر المبيعات</h2>
+              <button class="btn btn-sm btn-primary" onclick="switchPage('sales')">عرض الكل</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="dash-sales-table">
+                <thead>
+                  <tr><th>رقم الفاتورة</th><th>الزبون</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr>
+                </thead>
+                <tbody id="dash-sales-body"><tr><td colspan="5" class="empty-state">لا توجد مبيعات بعد</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📉 آخر المشتريات</h2>
+              <button class="btn btn-sm btn-primary" onclick="switchPage('purchases')">عرض الكل</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="dash-purchases-table">
+                <thead>
+                  <tr><th>رقم الفاتورة</th><th>المورد</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr>
+                </thead>
+                <tbody id="dash-purchases-body"><tr><td colspan="5" class="empty-state">لا توجد مشتريات بعد</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SALES ===== -->
+      <section class="page" id="page-sales">
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="openSaleModal()">➕ فاتورة مبيعات جديدة</button>
+          <button class="btn btn-outline" onclick="printTable('sales-table-body', 'فاتورة المبيعات')">🖨️ طباعة</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">💰 سجل المبيعات</h2>
+            <div class="filter-row">
+              <input type="text" placeholder="بحث..." class="filter-input" oninput="filterTable(this,'sales-table-body')" />
+              <input type="date" class="filter-input" onchange="filterByDate(this,'sales-table-body')" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>رقم الفاتورة</th><th>الزبون</th><th>المنتجات</th>
+                  <th>المبلغ الكلي</th><th>المدفوع</th><th>المتبقي</th>
+                  <th>الحالة</th><th>التاريخ</th><th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="sales-table-body">
+                <tr><td colspan="10" class="empty-state">لا توجد مبيعات مسجلة</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PURCHASES ===== -->
+      <section class="page" id="page-purchases">
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="openPurchaseModal()">➕ فاتورة مشتريات جديدة</button>
+          <button class="btn btn-outline" onclick="printTable('purchases-table-body', 'سجل المشتريات')">🖨️ طباعة</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🛒 سجل المشتريات</h2>
+            <div class="filter-row">
+              <input type="text" placeholder="بحث..." class="filter-input" oninput="filterTable(this,'purchases-table-body')" />
+              <input type="date" class="filter-input" onchange="filterByDate(this,'purchases-table-body')" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>رقم الفاتورة</th><th>المورد</th><th>المنتجات</th>
+                  <th>المبلغ الكلي</th><th>المدفوع</th><th>المتبقي</th>
+                  <th>الحالة</th><th>التاريخ</th><th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="purchases-table-body">
+                <tr><td colspan="10" class="empty-state">لا توجد مشتريات مسجلة</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== RECEIPTS ===== -->
+      <section class="page" id="page-receipts">
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="openReceiptModal()">➕ وصل قبض/صرف جديد</button>
+          <button class="btn btn-outline" onclick="printTable('receipts-table-body','سجل الوصولات')">🖨️ طباعة</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🧾 سجل الوصولات</h2>
+            <div class="filter-row">
+              <input type="text" placeholder="بحث..." class="filter-input" oninput="filterTable(this,'receipts-table-body')" />
+              <select class="filter-input" onchange="filterByType(this,'receipts-table-body')">
+                <option value="">الكل</option>
+                <option value="قبض">قبض</option>
+                <option value="صرف">صرف</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>رقم الوصل</th><th>النوع</th><th>الجهة</th>
+                  <th>المبلغ</th><th>البيان</th><th>التاريخ</th><th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="receipts-table-body">
+                <tr><td colspan="8" class="empty-state">لا توجد وصولات مسجلة</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CUSTOMERS ===== -->
+      <section class="page" id="page-customers">
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="openCustomerModal()">➕ إضافة زبون</button>
+          <button class="btn btn-outline" onclick="printTable('customers-table-body','قائمة الزبائن')">🖨️ طباعة</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">👥 إدارة الزبائن</h2>
+            <input type="text" placeholder="بحث عن زبون..." class="filter-input" oninput="filterTable(this,'customers-table-body')" />
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>الاسم</th><th>الهاتف</th><th>العنوان</th>
+                  <th>الرصيد</th><th>المجموع المبيعات</th><th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="customers-table-body">
+                <tr><td colspan="7" class="empty-state">لا يوجد زبائن مسجلون</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SUPPLIERS ===== -->
+      <section class="page" id="page-suppliers">
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="openSupplierModal()">➕ إضافة مورد</button>
+          <button class="btn btn-outline" onclick="printTable('suppliers-table-body','قائمة الموردين')">🖨️ طباعة</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🏭 شركات التجهيز والموردين</h2>
+            <input type="text" placeholder="بحث عن مورد..." class="filter-input" oninput="filterTable(this,'suppliers-table-body')" />
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>الاسم</th><th>الهاتف</th><th>العنوان</th>
+                  <th>الرصيد</th><th>المجموع المشتريات</th><th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="suppliers-table-body">
+                <tr><td colspan="7" class="empty-state">لا يوجد موردون مسجلون</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== LEDGER ===== -->
+      <section class="page" id="page-ledger">
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="openLedgerModal()">➕ قيد محاسبي جديد</button>
+          <button class="btn btn-outline" onclick="printTable('ledger-table-body','دفتر الأستاذ')">🖨️ طباعة</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📒 دفتر الدائن والمدين</h2>
+            <div class="filter-row">
+              <input type="text" placeholder="بحث..." class="filter-input" oninput="filterTable(this,'ledger-table-body')" />
+              <select class="filter-input" id="ledger-party-filter" onchange="filterLedger()">
+                <option value="">كل الأطراف</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>التاريخ</th><th>الطرف</th><th>نوع الحساب</th>
+                  <th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-table-body">
+                <tr><td colspan="8" class="empty-state">لا توجد قيود محاسبية</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ledger-totals" id="ledger-totals" style="display:none">
+            <div class="total-item"><span>إجمالي المدين:</span><span id="total-debit" class="amount-debit">0</span></div>
+            <div class="total-item"><span>إجمالي الدائن:</span><span id="total-credit" class="amount-credit">0</span></div>
+            <div class="total-item"><span>صافي الرصيد:</span><span id="total-balance">0</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== STATEMENT ===== -->
+      <section class="page" id="page-statement">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📋 كشف الحساب</h2>
+          </div>
+          <div class="statement-filters">
+            <div class="form-group">
+              <label>نوع الطرف:</label>
+              <select id="stmt-party-type" onchange="updateStatementParties()" class="form-control">
+                <option value="customer">زبون</option>
+                <option value="supplier">مورد</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>اختر الطرف:</label>
+              <select id="stmt-party" class="form-control">
+                <option value="">-- اختر --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>من تاريخ:</label>
+              <input type="date" id="stmt-from" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>إلى تاريخ:</label>
+              <input type="date" id="stmt-to" class="form-control" />
+            </div>
+            <button class="btn btn-primary" onclick="generateStatement()">🔎 عرض الكشف</button>
+            <button class="btn btn-outline" onclick="printStatement()">🖨️ طباعة</button>
+          </div>
+        </div>
+
+        <div class="card" id="statement-result" style="display:none">
+          <div class="statement-header-info" id="stmt-header-info"></div>
+          <div class="table-wrap">
+            <table class="data-table" id="stmt-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th>
+                </tr>
+              </thead>
+              <tbody id="stmt-body"></tbody>
+            </table>
+          </div>
+          <div class="ledger-totals">
+            <div class="total-item"><span>إجمالي المدين:</span><span id="stmt-total-debit" class="amount-debit">0</span></div>
+            <div class="total-item"><span>إجمالي الدائن:</span><span id="stmt-total-credit" class="amount-credit">0</span></div>
+            <div class="total-item"><span>الرصيد النهائي:</span><span id="stmt-total-balance">0</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PRODUCTS ===== -->
+      <section class="page" id="page-products">
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="openProductModal()">➕ إضافة منتج</button>
+          <button class="btn btn-outline" onclick="printTable('products-table-body','قائمة المنتجات')">🖨️ طباعة</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📦 إدارة المنتجات والمواد</h2>
+            <div class="filter-row">
+              <input type="text" placeholder="بحث عن منتج..." class="filter-input" oninput="filterTable(this,'products-table-body')" />
+              <select class="filter-input" onchange="filterByCategory(this)">
+                <option value="">كل الأصناف</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>الكود</th><th>اسم المنتج</th><th>الصنف</th>
+                  <th>سعر الشراء</th><th>سعر البيع</th><th>الكمية</th><th>الحد الأدنى</th><th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body">
+                <tr><td colspan="9" class="empty-state">لا توجد منتجات مسجلة</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MOVEMENT ===== -->
+      <section class="page" id="page-movement">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🔄 حركة المادة</h2>
+          </div>
+          <div class="statement-filters">
+            <div class="form-group">
+              <label>اختر المنتج:</label>
+              <select id="mov-product" class="form-control">
+                <option value="">-- كل المنتجات --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>من تاريخ:</label>
+              <input type="date" id="mov-from" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>إلى تاريخ:</label>
+              <input type="date" id="mov-to" class="form-control" />
+            </div>
+            <button class="btn btn-primary" onclick="generateMovement()">🔎 عرض الحركة</button>
+            <button class="btn btn-outline" onclick="printMovement()">🖨️ طباعة</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>التاريخ</th><th>المنتج</th><th>نوع العملية</th>
+                  <th>الجهة</th><th>الكمية الواردة</th><th>الكمية الصادرة</th><th>الرصيد</th>
+                </tr>
+              </thead>
+              <tbody id="movement-table-body">
+                <tr><td colspan="8" class="empty-state">اختر منتجاً لعرض حركته</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ledger-totals" id="movement-totals" style="display:none">
+            <div class="total-item"><span>إجمالي الوارد:</span><span id="total-in" class="amount-credit">0</span></div>
+            <div class="total-item"><span>إجمالي الصادر:</span><span id="total-out" class="amount-debit">0</span></div>
+            <div class="total-item"><span>الرصيد الحالي:</span><span id="mov-balance">0</span></div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- end page-container -->
+  </main>
+
+  <!-- ===================== MODALS ===================== -->
+
+  <!-- Sale Modal -->
+  <div class="modal-overlay" id="saleModal">
+    <div class="modal large-modal">
+      <div class="modal-header">
+        <h2 id="saleModalTitle">فاتورة مبيعات جديدة</h2>
+        <button class="modal-close" onclick="closeSaleModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>رقم الفاتورة *</label>
+            <input type="text" id="sale-invoice-no" class="form-control" readonly />
+          </div>
+          <div class="form-group">
+            <label>التاريخ *</label>
+            <input type="date" id="sale-date" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>الزبون *</label>
+            <select id="sale-customer" class="form-control" onchange="updateSaleCustomerBalance()">
+              <option value="">-- اختر الزبون --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>رصيد الزبون الحالي</label>
+            <input type="text" id="sale-customer-balance" class="form-control" readonly style="color:var(--debit-color)" />
+          </div>
+          <div class="form-group">
+            <label>ملاحظات</label>
+            <input type="text" id="sale-notes" class="form-control" placeholder="ملاحظات اختيارية" />
+          </div>
+        </div>
+
+        <div class="items-section">
+          <div class="items-header">
+            <h3>المنتجات</h3>
+            <button class="btn btn-sm btn-primary" onclick="addSaleItem()">➕ إضافة منتج</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table items-table">
+              <thead>
+                <tr><th>المنتج</th><th>الكمية</th><th>سعر الوحدة</th><th>الخصم%</th><th>الإجمالي</th><th></th></tr>
+              </thead>
+              <tbody id="sale-items-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="invoice-totals">
+          <div class="total-row"><span>المجموع قبل الخصم:</span><span id="sale-subtotal">0.00</span> د.ع</div>
+          <div class="total-row"><span>الخصم الكلي:</span><span id="sale-discount">0.00</span> د.ع</div>
+          <div class="total-row grand"><span>الإجمالي:</span><span id="sale-total">0.00</span> د.ع</div>
+          <div class="total-row">
+            <span>المبلغ المدفوع:</span>
+            <input type="number" id="sale-paid" class="form-control inline-input" placeholder="0" oninput="calcSaleRemaining()" />
+            <span>د.ع</span>
+          </div>
+          <div class="total-row grand remaining"><span>المتبقي (ذمة):</span><span id="sale-remaining">0.00</span> د.ع</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeSaleModal()">إلغاء</button>
+        <button class="btn btn-outline" onclick="saveSale(true)">💾 حفظ وطباعة</button>
+        <button class="btn btn-primary" onclick="saveSale(false)">💾 حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Purchase Modal -->
+  <div class="modal-overlay" id="purchaseModal">
+    <div class="modal large-modal">
+      <div class="modal-header">
+        <h2 id="purchaseModalTitle">فاتورة مشتريات جديدة</h2>
+        <button class="modal-close" onclick="closePurchaseModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>رقم الفاتورة *</label>
+            <input type="text" id="purchase-invoice-no" class="form-control" readonly />
+          </div>
+          <div class="form-group">
+            <label>التاريخ *</label>
+            <input type="date" id="purchase-date" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>المورد *</label>
+            <select id="purchase-supplier" class="form-control" onchange="updatePurchaseSupplierBalance()">
+              <option value="">-- اختر المورد --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>رصيد المورد الحالي</label>
+            <input type="text" id="purchase-supplier-balance" class="form-control" readonly style="color:var(--debit-color)" />
+          </div>
+          <div class="form-group">
+            <label>ملاحظات</label>
+            <input type="text" id="purchase-notes" class="form-control" placeholder="ملاحظات اختيارية" />
+          </div>
+        </div>
+
+        <div class="items-section">
+          <div class="items-header">
+            <h3>المنتجات</h3>
+            <button class="btn btn-sm btn-primary" onclick="addPurchaseItem()">➕ إضافة منتج</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table items-table">
+              <thead>
+                <tr><th>المنتج</th><th>الكمية</th><th>سعر الوحدة</th><th>الخصم%</th><th>الإجمالي</th><th></th></tr>
+              </thead>
+              <tbody id="purchase-items-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="invoice-totals">
+          <div class="total-row"><span>المجموع قبل الخصم:</span><span id="purchase-subtotal">0.00</span> د.ع</div>
+          <div class="total-row"><span>الخصم الكلي:</span><span id="purchase-discount">0.00</span> د.ع</div>
+          <div class="total-row grand"><span>الإجمالي:</span><span id="purchase-total">0.00</span> د.ع</div>
+          <div class="total-row">
+            <span>المبلغ المدفوع:</span>
+            <input type="number" id="purchase-paid" class="form-control inline-input" placeholder="0" oninput="calcPurchaseRemaining()" />
+            <span>د.ع</span>
+          </div>
+          <div class="total-row grand remaining"><span>المتبقي (ذمة):</span><span id="purchase-remaining">0.00</span> د.ع</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closePurchaseModal()">إلغاء</button>
+        <button class="btn btn-outline" onclick="savePurchase(true)">💾 حفظ وطباعة</button>
+        <button class="btn btn-primary" onclick="savePurchase(false)">💾 حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div class="modal-overlay" id="receiptModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>وصل قبض / صرف</h2>
+        <button class="modal-close" onclick="closeReceiptModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>رقم الوصل *</label>
+            <input type="text" id="receipt-no" class="form-control" readonly />
+          </div>
+          <div class="form-group">
+            <label>نوع الوصل *</label>
+            <select id="receipt-type" class="form-control" onchange="updateReceiptParties()">
+              <option value="قبض">قبض (من زبون)</option>
+              <option value="صرف">صرف (إلى مورد)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الجهة *</label>
+            <select id="receipt-party" class="form-control">
+              <option value="">-- اختر --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>المبلغ *</label>
+            <input type="number" id="receipt-amount" class="form-control" placeholder="0" min="0" />
+          </div>
+          <div class="form-group">
+            <label>التاريخ *</label>
+            <input type="date" id="receipt-date" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>البيان</label>
+            <input type="text" id="receipt-desc" class="form-control" placeholder="وصف العملية" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeReceiptModal()">إلغاء</button>
+        <button class="btn btn-outline" onclick="saveReceipt(true)">💾 حفظ وطباعة</button>
+        <button class="btn btn-primary" onclick="saveReceipt(false)">💾 حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Modal -->
+  <div class="modal-overlay" id="customerModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="customerModalTitle">إضافة زبون جديد</h2>
+        <button class="modal-close" onclick="closeCustomerModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="customer-edit-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>اسم الزبون *</label>
+            <input type="text" id="customer-name" class="form-control" placeholder="الاسم الكامل" />
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="text" id="customer-phone" class="form-control" placeholder="07xxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label>العنوان</label>
+            <input type="text" id="customer-address" class="form-control" placeholder="العنوان" />
+          </div>
+          <div class="form-group">
+            <label>الرصيد الافتتاحي</label>
+            <input type="number" id="customer-opening" class="form-control" placeholder="0" value="0" />
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label>ملاحظات</label>
+            <textarea id="customer-notes" class="form-control" rows="2" placeholder="ملاحظات اختيارية"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeCustomerModal()">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveCustomer()">💾 حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supplier Modal -->
+  <div class="modal-overlay" id="supplierModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="supplierModalTitle">إضافة مورد جديد</h2>
+        <button class="modal-close" onclick="closeSupplierModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="supplier-edit-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>اسم الشركة / المورد *</label>
+            <input type="text" id="supplier-name" class="form-control" placeholder="اسم الشركة أو المورد" />
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="text" id="supplier-phone" class="form-control" placeholder="07xxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label>العنوان</label>
+            <input type="text" id="supplier-address" class="form-control" placeholder="العنوان" />
+          </div>
+          <div class="form-group">
+            <label>الرصيد الافتتاحي</label>
+            <input type="number" id="supplier-opening" class="form-control" placeholder="0" value="0" />
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label>ملاحظات</label>
+            <textarea id="supplier-notes" class="form-control" rows="2" placeholder="ملاحظات اختيارية"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeSupplierModal()">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveSupplier()">💾 حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="productModalTitle">إضافة منتج جديد</h2>
+        <button class="modal-close" onclick="closeProductModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="product-edit-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>كود المنتج *</label>
+            <input type="text" id="product-code" class="form-control" placeholder="P001" />
+          </div>
+          <div class="form-group">
+            <label>اسم المنتج *</label>
+            <input type="text" id="product-name" class="form-control" placeholder="اسم المنتج" />
+          </div>
+          <div class="form-group">
+            <label>الصنف / الفئة</label>
+            <input type="text" id="product-category" class="form-control" placeholder="مثال: إلكترونيات" list="category-list" />
+            <datalist id="category-list"></datalist>
+          </div>
+          <div class="form-group">
+            <label>الوحدة</label>
+            <input type="text" id="product-unit" class="form-control" placeholder="قطعة / كيلو / متر" />
+          </div>
+          <div class="form-group">
+            <label>سعر الشراء</label>
+            <input type="number" id="product-buy-price" class="form-control" placeholder="0" min="0" />
+          </div>
+          <div class="form-group">
+            <label>سعر البيع *</label>
+            <input type="number" id="product-sell-price" class="form-control" placeholder="0" min="0" />
+          </div>
+          <div class="form-group">
+            <label>الكمية الابتدائية</label>
+            <input type="number" id="product-qty" class="form-control" placeholder="0" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label>الحد الأدنى للمخزون</label>
+            <input type="number" id="product-min-qty" class="form-control" placeholder="5" min="0" value="5" />
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label>وصف المنتج</label>
+            <textarea id="product-desc" class="form-control" rows="2" placeholder="وصف المنتج"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeProductModal()">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveProduct()">💾 حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ledger Modal -->
+  <div class="modal-overlay" id="ledgerModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>قيد محاسبي جديد</h2>
+        <button class="modal-close" onclick="closeLedgerModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>نوع الطرف *</label>
+            <select id="ledger-party-type" class="form-control" onchange="updateLedgerParties()">
+              <option value="customer">زبون</option>
+              <option value="supplier">مورد</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الطرف *</label>
+            <select id="ledger-party-select" class="form-control">
+              <option value="">-- اختر --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>نوع القيد *</label>
+            <select id="ledger-type" class="form-control">
+              <option value="debit">مدين (عليه)</option>
+              <option value="credit">دائن (له)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>المبلغ *</label>
+            <input type="number" id="ledger-amount" class="form-control" placeholder="0" min="0" />
+          </div>
+          <div class="form-group">
+            <label>التاريخ *</label>
+            <input type="date" id="ledger-date" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>البيان *</label>
+            <input type="text" id="ledger-desc" class="form-control" placeholder="وصف القيد المحاسبي" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeLedgerModal()">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveLedgerEntry()">💾 حفظ القيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal small-modal">
+      <div class="modal-header">
+        <h2>⚠️ تأكيد الحذف</h2>
+        <button class="modal-close" onclick="closeConfirmModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message">هل أنت متأكد من حذف هذا العنصر؟</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeConfirmModal()">إلغاء</button>
+        <button class="btn btn-danger" id="confirm-btn" onclick="">تأكيد الحذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container"></div>
+
+  <!-- Print Area (hidden) -->
+  <div id="print-area" style="display:none"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
